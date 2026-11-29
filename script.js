@@ -33,7 +33,7 @@ if (themeButton) {
   });
 }
 
-// ===== ЖИВЫЕ ЧАСЫ И ДАТА =====
+// ===== ЧАСЫ И ДАТА =====
 
 const clock = document.getElementById("clock");
 const date = document.getElementById("date");
@@ -60,3 +60,83 @@ function updateTime() {
 
 updateTime();
 setInterval(updateTime, 1000);
+
+// ===== ЭКРАНЫ СООБЩЕНИЙ =====
+
+const homeScreen = document.getElementById("homeScreen");
+const messagesApp = document.getElementById("messagesApp");
+const openMessages = document.getElementById("openMessages");
+const messagesBack = document.getElementById("messagesBack");
+
+const chatList = document.getElementById("chatList");
+const taehyungChat = document.getElementById("taehyungChat");
+const openTaehyungChat = document.getElementById("openTaehyungChat");
+const chatBack = document.getElementById("chatBack");
+
+if (openMessages) {
+  openMessages.addEventListener("click", function() {
+    homeScreen.classList.add("hidden");
+    messagesApp.classList.remove("hidden");
+    chatList.classList.remove("hidden");
+    taehyungChat.classList.add("hidden");
+  });
+}
+
+if (messagesBack) {
+  messagesBack.addEventListener("click", function() {
+    messagesApp.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+  });
+}
+
+if (openTaehyungChat) {
+  openTaehyungChat.addEventListener("click", function() {
+    chatList.classList.add("hidden");
+    taehyungChat.classList.remove("hidden");
+  });
+}
+
+if (chatBack) {
+  chatBack.addEventListener("click", function() {
+    taehyungChat.classList.add("hidden");
+    chatList.classList.remove("hidden");
+  });
+}
+
+// ===== ОТПРАВКА СООБЩЕНИЙ =====
+
+const messageForm = document.getElementById("messageForm");
+const messageInput = document.getElementById("messageInput");
+const messageHistory = document.getElementById("messageHistory");
+
+if (messageForm && messageInput && messageHistory) {
+  messageForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const text = messageInput.value.trim();
+
+    if (text === "") {
+      return;
+    }
+
+    const message = document.createElement("div");
+    message.classList.add("message", "sent");
+
+    const messageText = document.createElement("span");
+    messageText.textContent = text;
+
+    const messageTime = document.createElement("small");
+    messageTime.textContent = new Date().toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    message.appendChild(messageText);
+    message.appendChild(messageTime);
+
+    messageHistory.appendChild(message);
+
+    messageInput.value = "";
+    messageHistory.scrollTop = messageHistory.scrollHeight;
+  });
+}
