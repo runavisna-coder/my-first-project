@@ -64,9 +64,42 @@ function updateTime() {
 updateTime();
 setInterval(updateTime, 1000);
 
-// ===== СООБЩЕНИЯ =====
+// ===== ГЛАВНЫЙ ЭКРАН И ПРИЛОЖЕНИЯ =====
 
 const homeScreen = document.getElementById("homeScreen");
+
+const appButtons = document.querySelectorAll("[data-open-app]");
+const appBackButtons = document.querySelectorAll(".app-back");
+
+let currentApp = null;
+
+appButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    const appId = button.dataset.openApp;
+    const app = document.getElementById(appId);
+
+    if (!app || !homeScreen) return;
+
+    homeScreen.classList.add("hidden");
+    app.classList.remove("hidden");
+
+    currentApp = app;
+  });
+});
+
+appBackButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    if (!currentApp || !homeScreen) return;
+
+    currentApp.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+
+    currentApp = null;
+  });
+});
+
+// ===== СООБЩЕНИЯ =====
+
 const messagesApp = document.getElementById("messagesApp");
 const openMessages = document.getElementById("openMessages");
 const messagesBack = document.getElementById("messagesBack");
@@ -241,10 +274,11 @@ if (deleteButton) {
 
     updatePinDots();
   });
-}
+});
 
 // ===== СТАРТОВОЕ СОСТОЯНИЕ =====
 
 if (homeScreen) homeScreen.classList.add("hidden");
 if (lockScreen) lockScreen.classList.remove("hidden");
 if (pinScreen) pinScreen.classList.add("hidden");
+  
