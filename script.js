@@ -79,8 +79,9 @@ if (openMessages && homeScreen && messagesApp) {
   openMessages.addEventListener("click", function() {
     homeScreen.classList.add("hidden");
     messagesApp.classList.remove("hidden");
-    chatList.classList.remove("hidden");
-    taehyungChat.classList.add("hidden");
+
+    if (chatList) chatList.classList.remove("hidden");
+    if (taehyungChat) taehyungChat.classList.add("hidden");
   });
 }
 
@@ -91,14 +92,14 @@ if (messagesBack && homeScreen && messagesApp) {
   });
 }
 
-if (openTaehyungChat) {
+if (openTaehyungChat && chatList && taehyungChat) {
   openTaehyungChat.addEventListener("click", function() {
     chatList.classList.add("hidden");
     taehyungChat.classList.remove("hidden");
   });
 }
 
-if (chatBack) {
+if (chatBack && chatList && taehyungChat) {
   chatBack.addEventListener("click", function() {
     taehyungChat.classList.add("hidden");
     chatList.classList.remove("hidden");
@@ -148,6 +149,7 @@ const showPin = document.getElementById("showPin");
 const pinBack = document.getElementById("pinBack");
 const pinDots = document.getElementById("pinDots");
 const pinError = document.getElementById("pinError");
+
 const pinButtons = document.querySelectorAll("[data-digit]");
 const deleteButton = document.querySelector('[data-action="delete"]');
 
@@ -155,6 +157,8 @@ const correctPin = "3301";
 let enteredPin = "";
 
 function updatePinDots() {
+  if (!pinDots) return;
+
   let dots = "";
 
   for (let i = 0; i < 4; i++) {
@@ -165,29 +169,43 @@ function updatePinDots() {
 }
 
 function openPinScreen() {
+  if (!lockScreen || !pinScreen) return;
+
   lockScreen.classList.add("hidden");
   pinScreen.classList.remove("hidden");
+
   enteredPin = "";
-  pinError.textContent = "";
+
+  if (pinError) pinError.textContent = "";
+
   updatePinDots();
 }
 
 function returnToLockScreen() {
+  if (!pinScreen || !lockScreen) return;
+
   pinScreen.classList.add("hidden");
   lockScreen.classList.remove("hidden");
+
   enteredPin = "";
-  pinError.textContent = "";
+
+  if (pinError) pinError.textContent = "";
+
   updatePinDots();
 }
 
 function checkPin() {
   if (enteredPin === correctPin) {
-    pinScreen.classList.add("hidden");
-    homeScreen.classList.remove("hidden");
+    if (pinScreen) pinScreen.classList.add("hidden");
+    if (homeScreen) homeScreen.classList.remove("hidden");
+
     enteredPin = "";
     updatePinDots();
   } else {
-    pinError.textContent = "Неверный PIN-код";
+    if (pinError) {
+      pinError.textContent = "Неверный PIN-код";
+    }
+
     enteredPin = "";
     updatePinDots();
   }
@@ -206,6 +224,7 @@ pinButtons.forEach(function(button) {
     if (enteredPin.length >= 4) return;
 
     enteredPin += button.dataset.digit;
+
     updatePinDots();
 
     if (enteredPin.length === 4) {
@@ -217,14 +236,15 @@ pinButtons.forEach(function(button) {
 if (deleteButton) {
   deleteButton.addEventListener("click", function() {
     enteredPin = enteredPin.slice(0, -1);
-    pinError.textContent = "";
+
+    if (pinError) pinError.textContent = "";
+
     updatePinDots();
   });
 }
 
 // ===== СТАРТОВОЕ СОСТОЯНИЕ =====
 
-homeScreen.classList.add("hidden");
-lockScreen.classList.remove("hidden");
-pinScreen.classList.add("hidden");
-    
+if (homeScreen) homeScreen.classList.add("hidden");
+if (lockScreen) lockScreen.classList.remove("hidden");
+if (pinScreen) pinScreen.classList.add("hidden");
