@@ -18,9 +18,65 @@
 
     <section class="screen">
 
+      <!-- ЭКРАН БЛОКИРОВКИ -->
+
+      <section id="lockScreen" class="lock-screen">
+
+        <div class="lock-content">
+          <p id="lockDate">воскресенье, 29 ноября</p>
+          <h1 id="lockClock">14:30</h1>
+          <p class="lock-subtitle">Samsung Galaxy</p>
+        </div>
+
+        <div class="lock-notifications">
+          <p>Уведомлений пока нет</p>
+        </div>
+
+        <div class="lock-bottom">
+          <span>☼</span>
+          <button id="showPin" type="button">Разблокировать ↑</button>
+          <span>▣</span>
+        </div>
+
+      </section>
+
+      <!-- ВВОД PIN-КОДА -->
+
+      <section id="pinScreen" class="pin-screen hidden">
+
+        <button id="pinBack" class="pin-back" type="button">‹</button>
+
+        <div class="pin-content">
+          <h2>Введите PIN-код</h2>
+          <p>Для разблокировки телефона</p>
+
+          <div id="pinDots" class="pin-dots">
+            ○ ○ ○ ○
+          </div>
+
+          <p id="pinError" class="pin-error"></p>
+
+          <div class="pin-keypad">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <span></span>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" data-action="delete">⌫</button>
+          </div>
+        </div>
+
+      </section>
+
       <!-- ГЛАВНЫЙ ЭКРАН -->
 
-      <section id="homeScreen">
+      <section id="homeScreen" class="hidden">
 
         <header class="top-widget">
           <p id="date">29 ноября</p>
@@ -113,8 +169,6 @@
           </div>
         </header>
 
-        <!-- СПИСОК ДИАЛОГОВ -->
-
         <div id="chatList">
 
           <button class="chat-preview" id="openTaehyungChat">
@@ -135,8 +189,6 @@
           </div>
 
         </div>
-
-        <!-- ОТКРЫТЫЙ ЧАТ -->
 
         <div id="taehyungChat" class="hidden">
 
@@ -187,6 +239,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
