@@ -32,3 +32,31 @@ if (themeButton) {
       : "☀️ Светлая тема";
   });
 }
+
+// ===== ЖИВЫЕ ЧАСЫ И ДАТА =====
+
+const clock = document.getElementById("clock");
+const date = document.getElementById("date");
+
+function updateTime() {
+  const now = new Date();
+
+  if (clock) {
+    clock.textContent = now.toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+  }
+
+  if (date) {
+    date.textContent = now.toLocaleDateString("ru-RU", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+  }
+}
+
+updateTime();
+setInterval(updateTime, 1000);
