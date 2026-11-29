@@ -6,13 +6,12 @@
 }
 
 :root {
-  --wallpaper: #24252b;
-  --screen: #303139;
+  --wallpaper: #171820;
+  --text: #f5f3f5;
+  --muted: #aaa9b4;
   --widget: rgba(255,255,255,0.09);
-  --text: #f5f3f0;
-  --muted: #aaa9b0;
   --icon-bg: rgba(255,255,255,0.12);
-  --dock: rgba(255,255,255,0.10);
+  --dock: rgba(255,255,255,0.12);
 }
 
 body {
@@ -23,23 +22,23 @@ body {
   align-items: center;
   padding: 25px 10px;
   background:
-    radial-gradient(ellipse at 50% 20%, #55515b, #17171b 75%);
+    radial-gradient(ellipse at 50% 15%, #484653, #171820 75%);
   font-family: Arial, sans-serif;
   color: var(--text);
 }
 
-/* ===== КОРПУС ===== */
+/* ===== КОРПУС ТЕЛЕФОНА ===== */
 
 .phone {
   width: 350px;
   min-height: 720px;
-  padding: 10px;
+  padding: 9px;
   border-radius: 42px;
-  background: #101013;
-  border: 3px solid #45454b;
+  background: #09090c;
+  border: 2px solid #484850;
   box-shadow:
-    0 25px 70px #0008,
-    inset 0 0 0 2px #ffffff12;
+    0 25px 70px rgba(0,0,0,0.65),
+    inset 0 0 0 2px rgba(255,255,255,0.04);
 }
 
 /* ===== СТРОКА СОСТОЯНИЯ ===== */
@@ -116,7 +115,7 @@ body {
   color: var(--muted);
 }
 
-/* ===== ПРИЛОЖЕНИЯ ===== */
+/* ===== СЕТКА ПРИЛОЖЕНИЙ ===== */
 
 .app-grid {
   display: grid;
@@ -187,7 +186,7 @@ body {
   cursor: pointer;
 }
 
-/* ===== ЗАМЕТКИ ===== */
+/* ===== ОКНО ЗАМЕТОК ===== */
 
 #appContent {
   margin-top: 20px;
@@ -212,13 +211,21 @@ body {
 /* ===== СВЕТЛАЯ ТЕМА ===== */
 
 body.light {
-  --wallpaper: #e8e5e1;
-  --screen: #f3f0eb;
-  --widget: rgba(255,255,255,0.65);
   --text: #29282b;
   --muted: #77747a;
+  --widget: rgba(255,255,255,0.65);
   --icon-bg: rgba(255,255,255,0.7);
   --dock: rgba(255,255,255,0.65);
+}
+
+body.light {
+  background:
+    radial-gradient(ellipse at 50% 15%, #e8dfea, #d6d2d1 75%);
+}
+
+body.light .phone {
+  background: #d3d0d0;
+  border-color: #aaa5aa;
 }
 
 body.light .screen {
@@ -227,7 +234,7 @@ body.light .screen {
     linear-gradient(160deg, #f8f5f0, #e8e3df);
 }
 
-/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+/* ===== АДАПТАЦИЯ ПОД ТЕЛЕФОН ===== */
 
 @media (max-width: 370px) {
   .phone {
