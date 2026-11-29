@@ -1,38 +1,4 @@
 
-// ===== ЗАМЕТКИ =====
-
-const openButton = document.getElementById("openApp");
-const closeButton = document.getElementById("closeApp");
-const appContent = document.getElementById("appContent");
-
-if (openButton && appContent) {
-  openButton.addEventListener("click", function() {
-    appContent.classList.remove("hidden");
-  });
-}
-
-if (closeButton && appContent) {
-  closeButton.addEventListener("click", function() {
-    appContent.classList.add("hidden");
-  });
-}
-
-// ===== СМЕНА ТЕМЫ =====
-
-const themeButton = document.getElementById("themeToggle");
-
-if (themeButton) {
-  themeButton.addEventListener("click", function() {
-    document.body.classList.toggle("light");
-
-    const isLight = document.body.classList.contains("light");
-
-    themeButton.textContent = isLight
-      ? "🌙 Тёмная тема"
-      : "☀️ Светлая тема";
-  });
-}
-
 // ===== ЧАСЫ И ДАТА =====
 
 const clock = document.getElementById("clock");
@@ -64,87 +30,30 @@ function updateTime() {
 updateTime();
 setInterval(updateTime, 1000);
 
-// ===== СООБЩЕНИЯ =====
+
+// ===== СМЕНА ТЕМЫ =====
+
+const themeButton = document.getElementById("themeToggle");
+
+if (themeButton) {
+  themeButton.addEventListener("click", function() {
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    themeButton.textContent = isLight
+      ? "🌙 Тёмная тема"
+      : "☀️ Светлая тема";
+  });
+}
+
+
+// ===== ЭКРАНЫ ТЕЛЕФОНА =====
 
 const homeScreen = document.getElementById("homeScreen");
-const messagesApp = document.getElementById("messagesApp");
-const openMessages = document.getElementById("openMessages");
-const messagesBack = document.getElementById("messagesBack");
-const chatList = document.getElementById("chatList");
-const taehyungChat = document.getElementById("taehyungChat");
-const openTaehyungChat = document.getElementById("openTaehyungChat");
-const chatBack = document.getElementById("chatBack");
-
-if (openMessages && homeScreen && messagesApp) {
-  openMessages.addEventListener("click", function() {
-    homeScreen.classList.add("hidden");
-    messagesApp.classList.remove("hidden");
-
-    if (chatList) chatList.classList.remove("hidden");
-    if (taehyungChat) taehyungChat.classList.add("hidden");
-  });
-}
-
-if (messagesBack && homeScreen && messagesApp) {
-  messagesBack.addEventListener("click", function() {
-    messagesApp.classList.add("hidden");
-    homeScreen.classList.remove("hidden");
-  });
-}
-
-if (openTaehyungChat && chatList && taehyungChat) {
-  openTaehyungChat.addEventListener("click", function() {
-    chatList.classList.add("hidden");
-    taehyungChat.classList.remove("hidden");
-  });
-}
-
-if (chatBack && chatList && taehyungChat) {
-  chatBack.addEventListener("click", function() {
-    taehyungChat.classList.add("hidden");
-    chatList.classList.remove("hidden");
-  });
-}
-
-// ===== ОТПРАВКА СООБЩЕНИЙ =====
-
-const messageForm = document.getElementById("messageForm");
-const messageInput = document.getElementById("messageInput");
-const messageHistory = document.getElementById("messageHistory");
-
-if (messageForm && messageInput && messageHistory) {
-  messageForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const text = messageInput.value.trim();
-
-    if (text === "") return;
-
-    const message = document.createElement("div");
-    message.classList.add("message", "sent");
-
-    const messageText = document.createElement("span");
-    messageText.textContent = text;
-
-    const messageTime = document.createElement("small");
-    messageTime.textContent = new Date().toLocaleTimeString("ru-RU", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-
-    message.appendChild(messageText);
-    message.appendChild(messageTime);
-    messageHistory.appendChild(message);
-
-    messageInput.value = "";
-    messageHistory.scrollTop = messageHistory.scrollHeight;
-  });
-}
-
-// ===== БЛОКИРОВКА ТЕЛЕФОНА =====
-
 const lockScreen = document.getElementById("lockScreen");
 const pinScreen = document.getElementById("pinScreen");
+
 const showPin = document.getElementById("showPin");
 const pinBack = document.getElementById("pinBack");
 const pinDots = document.getElementById("pinDots");
@@ -169,43 +78,32 @@ function updatePinDots() {
 }
 
 function openPinScreen() {
-  if (!lockScreen || !pinScreen) return;
-
   lockScreen.classList.add("hidden");
   pinScreen.classList.remove("hidden");
 
   enteredPin = "";
-
-  if (pinError) pinError.textContent = "";
-
+  pinError.textContent = "";
   updatePinDots();
 }
 
 function returnToLockScreen() {
-  if (!pinScreen || !lockScreen) return;
-
   pinScreen.classList.add("hidden");
   lockScreen.classList.remove("hidden");
 
   enteredPin = "";
-
-  if (pinError) pinError.textContent = "";
-
+  pinError.textContent = "";
   updatePinDots();
 }
 
 function checkPin() {
   if (enteredPin === correctPin) {
-    if (pinScreen) pinScreen.classList.add("hidden");
-    if (homeScreen) homeScreen.classList.remove("hidden");
+    pinScreen.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
 
     enteredPin = "";
     updatePinDots();
   } else {
-    if (pinError) {
-      pinError.textContent = "Неверный PIN-код";
-    }
-
+    pinError.textContent = "Неверный PIN-код";
     enteredPin = "";
     updatePinDots();
   }
@@ -224,7 +122,6 @@ pinButtons.forEach(function(button) {
     if (enteredPin.length >= 4) return;
 
     enteredPin += button.dataset.digit;
-
     updatePinDots();
 
     if (enteredPin.length === 4) {
@@ -236,15 +133,293 @@ pinButtons.forEach(function(button) {
 if (deleteButton) {
   deleteButton.addEventListener("click", function() {
     enteredPin = enteredPin.slice(0, -1);
-
-    if (pinError) pinError.textContent = "";
-
+    pinError.textContent = "";
     updatePinDots();
   });
 }
+
+
+// ===== ЗАМЕТКИ =====
+
+const openNotes = document.getElementById("openApp");
+const notesApp = document.getElementById("appContent");
+const closeNotes = document.getElementById("closeApp");
+
+const notesListScreen = document.getElementById("notesListScreen");
+const notesList = document.getElementById("notesList");
+const noteEditor = document.getElementById("noteEditor");
+
+const addNoteButton = document.getElementById("addNote");
+const notesBack = document.getElementById("notesBack");
+
+const noteTitle = document.getElementById("noteTitle");
+const noteText = document.getElementById("noteText");
+
+const saveNoteButton = document.getElementById("saveNote");
+const deleteNoteButton = document.getElementById("deleteNote");
+const noteDate = document.getElementById("noteDate");
+
+let notes = [];
+
+try {
+  notes = JSON.parse(localStorage.getItem("jungkookNotes")) || [];
+} catch (error) {
+  notes = [];
+}
+
+let currentNoteId = null;
+
+function saveNotesToStorage() {
+  localStorage.setItem("jungkookNotes", JSON.stringify(notes));
+}
+
+function formatNoteDate(value) {
+  if (!value) return "";
+
+  return new Date(value).toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long"
+  });
+}
+
+function renderNotes() {
+  notesList.innerHTML = "";
+
+  notes.forEach(function(note) {
+    const card = document.createElement("article");
+    card.className = "note-card";
+
+    const title = document.createElement("h3");
+    title.textContent = note.title || "Без названия";
+
+    const preview = document.createElement("p");
+    preview.textContent = note.text || "Пустая заметка";
+
+    const date = document.createElement("small");
+    date.textContent = formatNoteDate(note.updatedAt);
+
+    card.append(title, preview, date);
+
+    card.addEventListener("click", function() {
+      openNote(note.id);
+    });
+
+    notesList.appendChild(card);
+  });
+}
+
+function showNotesList() {
+  noteEditor.classList.add("hidden");
+  notesListScreen.classList.remove("hidden");
+  renderNotes();
+}
+
+function openNote(id) {
+  const note = notes.find(function(item) {
+    return item.id === id;
+  });
+
+  if (!note) return;
+
+  currentNoteId = note.id;
+
+  noteTitle.value = note.title;
+  noteText.value = note.text;
+
+  noteDate.textContent = "Изменено: " + formatNoteDate(note.updatedAt);
+
+  notesListScreen.classList.add("hidden");
+  noteEditor.classList.remove("hidden");
+}
+
+function createNote() {
+  const note = {
+    id: Date.now(),
+    title: "",
+    text: "",
+    updatedAt: new Date().toISOString()
+  };
+
+  notes.unshift(note);
+  saveNotesToStorage();
+
+  openNote(note.id);
+}
+
+function saveCurrentNote() {
+  const note = notes.find(function(item) {
+    return item.id === currentNoteId;
+  });
+
+  if (!note) return;
+
+  note.title = noteTitle.value.trim();
+  note.text = noteText.value.trim();
+  note.updatedAt = new Date().toISOString();
+
+  saveNotesToStorage();
+  showNotesList();
+}
+
+function deleteCurrentNote() {
+  if (currentNoteId === null) return;
+
+  notes = notes.filter(function(item) {
+    return item.id !== currentNoteId;
+  });
+
+  saveNotesToStorage();
+
+  currentNoteId = null;
+  showNotesList();
+}
+
+if (openNotes && notesApp) {
+  openNotes.addEventListener("click", function() {
+    homeScreen.classList.add("hidden");
+    notesApp.classList.remove("hidden");
+
+    showNotesList();
+  });
+}
+
+if (closeNotes) {
+  closeNotes.addEventListener("click", function() {
+    notesApp.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+  });
+}
+
+if (addNoteButton) {
+  addNoteButton.addEventListener("click", createNote);
+}
+
+if (notesBack) {
+  notesBack.addEventListener("click", showNotesList);
+}
+
+if (saveNoteButton) {
+  saveNoteButton.addEventListener("click", saveCurrentNote);
+}
+
+if (deleteNoteButton) {
+  deleteNoteButton.addEventListener("click", deleteCurrentNote);
+}
+
+
+// ===== ПЕРВЫЕ ЗАМЕТКИ ЧОНГУКА =====
+
+if (notes.length === 0) {
+  notes = [
+    {
+      id: 1,
+      title: "не забыть",
+      text: "купить кофе\nзарядить наушники\nответить тэхёну",
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 2,
+      title: "мысли",
+      text: "иногда мне кажется, что люди слишком много говорят о том, чего совершенно не понимают.",
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 3,
+      title: "пароль",
+      text: "3301\n\nне использовать один и тот же пароль дважды.",
+      updatedAt: new Date().toISOString()
+    }
+  ];
+
+  saveNotesToStorage();
+}
+
+renderNotes();
+
+
+// ===== СООБЩЕНИЯ =====
+
+const messagesApp = document.getElementById("messagesApp");
+const openMessages = document.getElementById("openMessages");
+const messagesBack = document.getElementById("messagesBack");
+
+const chatList = document.getElementById("chatList");
+const taehyungChat = document.getElementById("taehyungChat");
+const openTaehyungChat = document.getElementById("openTaehyungChat");
+const chatBack = document.getElementById("chatBack");
+
+if (openMessages) {
+  openMessages.addEventListener("click", function() {
+    homeScreen.classList.add("hidden");
+    messagesApp.classList.remove("hidden");
+
+    chatList.classList.remove("hidden");
+    taehyungChat.classList.add("hidden");
+  });
+}
+
+if (messagesBack) {
+  messagesBack.addEventListener("click", function() {
+    messagesApp.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+  });
+}
+
+if (openTaehyungChat) {
+  openTaehyungChat.addEventListener("click", function() {
+    chatList.classList.add("hidden");
+    taehyungChat.classList.remove("hidden");
+  });
+}
+
+if (chatBack) {
+  chatBack.addEventListener("click", function() {
+    taehyungChat.classList.add("hidden");
+    chatList.classList.remove("hidden");
+  });
+}
+
+
+// ===== ОТПРАВКА СООБЩЕНИЙ =====
+
+const messageForm = document.getElementById("messageForm");
+const messageInput = document.getElementById("messageInput");
+const messageHistory = document.getElementById("messageHistory");
+
+if (messageForm && messageInput && messageHistory) {
+  messageForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const text = messageInput.value.trim();
+
+    if (!text) return;
+
+    const message = document.createElement("div");
+    message.className = "message sent";
+
+    const messageText = document.createElement("span");
+    messageText.textContent = text;
+
+    const messageTime = document.createElement("small");
+    messageTime.textContent = new Date().toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    message.append(messageText, messageTime);
+    messageHistory.appendChild(message);
+
+    messageInput.value = "";
+    messageHistory.scrollTop = messageHistory.scrollHeight;
+  });
+}
+
 
 // ===== СТАРТОВОЕ СОСТОЯНИЕ =====
 
 if (homeScreen) homeScreen.classList.add("hidden");
 if (lockScreen) lockScreen.classList.remove("hidden");
 if (pinScreen) pinScreen.classList.add("hidden");
+if (notesApp) notesApp.classList.add("hidden");
+if (messagesApp) messagesApp.classList.add("hidden");
+  
