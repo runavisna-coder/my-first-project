@@ -1,19 +1,28 @@
 
-// Находим кнопку открытия
+// ===== ЗАМЕТКИ =====
+
 const openButton = document.getElementById("openApp");
-
-// Находим кнопку закрытия
 const closeButton = document.getElementById("closeApp");
-
-// Находим содержимое приложения
 const appContent = document.getElementById("appContent");
 
-// Открываем заметки
 openButton.addEventListener("click", function() {
   appContent.classList.remove("hidden");
 });
 
-// Закрываем заметки
 closeButton.addEventListener("click", function() {
   appContent.classList.add("hidden");
+});
+
+// ===== СМЕНА ТЕМЫ =====
+
+const themeButton = document.getElementById("themeToggle");
+
+themeButton.addEventListener("click", function() {
+  document.body.classList.toggle("light");
+
+  if (document.body.classList.contains("light")) {
+    themeButton.textContent = "☀️ Светлая тема";
+  } else {
+    themeButton.textContent = "🌙 Тёмная тема";
+  }
 });
