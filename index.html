@@ -10,7 +10,6 @@
 
 <body>
   <main class="phone">
-
     <div class="status-bar">
       <span id="clock">14:30</span>
       <span>● ● ● ▰</span>
@@ -19,9 +18,7 @@
     <section class="screen">
 
       <!-- ЭКРАН БЛОКИРОВКИ -->
-
       <section id="lockScreen" class="lock-screen">
-
         <div class="lock-content">
           <p id="lockDate">воскресенье, 29 ноября</p>
           <h1 id="lockClock">14:30</h1>
@@ -37,23 +34,17 @@
           <button id="showPin" type="button">Разблокировать ↑</button>
           <span>▣</span>
         </div>
-
       </section>
 
-      <!-- ВВОД PIN-КОДА -->
-
+      <!-- PIN -->
       <section id="pinScreen" class="pin-screen hidden">
-
         <button id="pinBack" class="pin-back" type="button">‹</button>
 
         <div class="pin-content">
           <h2>Введите PIN-код</h2>
           <p>Для разблокировки телефона</p>
 
-          <div id="pinDots" class="pin-dots">
-            ○ ○ ○ ○
-          </div>
-
+          <div id="pinDots" class="pin-dots">○ ○ ○ ○</div>
           <p id="pinError" class="pin-error"></p>
 
           <div class="pin-keypad">
@@ -71,11 +62,9 @@
             <button type="button" data-action="delete">⌫</button>
           </div>
         </div>
-
       </section>
 
       <!-- ГЛАВНЫЙ ЭКРАН -->
-
       <section id="homeScreen" class="hidden">
 
         <header class="top-widget">
@@ -104,34 +93,54 @@
             <span>Сообщения</span>
           </button>
 
-          <button class="app">
+          <button class="app" data-open-app="filesApp">
             <span class="app-icon">📁</span>
             <span>Мои файлы</span>
           </button>
 
-          <button class="app">
+          <button class="app" data-open-app="galleryApp">
             <span class="app-icon">🖼️</span>
             <span>Галерея</span>
           </button>
 
-          <button class="app">
+          <button class="app" data-open-app="browserApp">
             <span class="app-icon">🌐</span>
             <span>Интернет</span>
           </button>
 
-          <button class="app">
-            <span class="app-icon">📞</span>
-            <span>Телефон</span>
+          <button class="app" data-open-app="contactsApp">
+            <span class="app-icon">👤</span>
+            <span>Контакты</span>
           </button>
 
-          <button class="app">
-            <span class="app-icon">📷</span>
-            <span>Камера</span>
+          <button class="app" data-open-app="calendarApp">
+            <span class="app-icon">📅</span>
+            <span>Календарь</span>
           </button>
 
-          <button class="app">
-            <span class="app-icon">⚙️</span>
-            <span>Настройки</span>
+          <button class="app" data-open-app="recorderApp">
+            <span class="app-icon">🎙️</span>
+            <span>Диктофон</span>
+          </button>
+
+          <button class="app" data-open-app="mailApp">
+            <span class="app-icon">✉️</span>
+            <span>Почта</span>
+          </button>
+
+          <button class="app" data-open-app="musicApp">
+            <span class="app-icon">🎵</span>
+            <span>Музыка</span>
+          </button>
+
+          <button class="app" data-open-app="xApp">
+            <span class="app-icon">𝕏</span>
+            <span>X</span>
+          </button>
+
+          <button class="app" data-open-app="protectedApp">
+            <span class="app-icon">🔐</span>
+            <span>Защищённые заметки</span>
           </button>
 
         </section>
@@ -146,11 +155,9 @@
         <button id="themeToggle" class="theme-button">
           🌙 Сменить тему
         </button>
-
       </section>
 
       <!-- ЗАМЕТКИ -->
-
       <section id="appContent" class="hidden">
         <h2>Заметки</h2>
         <p>Здесь скоро появятся секреты Чонгука.</p>
@@ -158,7 +165,6 @@
       </section>
 
       <!-- СООБЩЕНИЯ -->
-
       <section id="messagesApp" class="hidden">
 
         <header class="messages-header">
@@ -202,7 +208,6 @@
           </header>
 
           <div class="message-history" id="messageHistory">
-
             <p class="chat-date">Сегодня</p>
 
             <div class="message received">
@@ -219,26 +224,103 @@
               случайно заметил.
               <small>23:49</small>
             </div>
-
           </div>
 
           <form id="messageForm" class="message-form">
-            <input
-              id="messageInput"
-              type="text"
-              placeholder="Сообщение..."
-              autocomplete="off"
-            >
+            <input id="messageInput" type="text"
+              placeholder="Сообщение..." autocomplete="off">
             <button type="submit">➤</button>
           </form>
-
         </div>
+      </section>
 
+      <!-- НОВЫЕ ПРИЛОЖЕНИЯ -->
+
+      <section id="filesApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Мои файлы</h2>
+        </header>
+        <p>Внутренняя память</p>
+        <div class="placeholder-content">Здесь будут папки и документы.</div>
+      </section>
+
+      <section id="galleryApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Галерея</h2>
+        </header>
+        <p>Недавние фотографии</p>
+        <div class="placeholder-content">Здесь будут фотографии и альбомы.</div>
+      </section>
+
+      <section id="browserApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Интернет</h2>
+        </header>
+        <div class="placeholder-content">Здесь появятся история поиска и закладки.</div>
+      </section>
+
+      <section id="contactsApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Контакты</h2>
+        </header>
+        <div class="placeholder-content">Здесь будут контакты и журнал вызовов.</div>
+      </section>
+
+      <section id="calendarApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Календарь</h2>
+        </header>
+        <div class="placeholder-content">Здесь появятся события и записи.</div>
+      </section>
+
+      <section id="recorderApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Диктофон</h2>
+        </header>
+        <div class="placeholder-content">Здесь будут аудиозаписи.</div>
+      </section>
+
+      <section id="mailApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Почта</h2>
+        </header>
+        <div class="placeholder-content">Здесь появятся письма и вложения.</div>
+      </section>
+
+      <section id="musicApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Музыка</h2>
+        </header>
+        <div class="placeholder-content">Здесь будут песни и плейлисты.</div>
+      </section>
+
+      <section id="xApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>X</h2>
+        </header>
+        <div class="placeholder-content">Здесь появятся публикации и личные сообщения.</div>
+      </section>
+
+      <section id="protectedApp" class="phone-app hidden">
+        <header class="phone-app-header">
+          <button class="back-button app-back">‹</button>
+          <h2>Защищённые заметки</h2>
+        </header>
+        <div class="placeholder-content">Доступ к заметкам будет защищён паролем.</div>
       </section>
 
     </section>
   </main>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
