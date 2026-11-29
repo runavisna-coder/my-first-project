@@ -599,3 +599,159 @@ body.light .screen {
 .hidden {
   display: none !important;
 }
+
+/* ===== ПРИЛОЖЕНИЕ ЗАМЕТКИ ===== */
+
+.notes-app {
+  min-height: 610px;
+  padding-bottom: 15px;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.notes-header h2 {
+  margin: 0 0 5px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.notes-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.notes-header > div {
+  flex: 1;
+}
+
+.add-note-button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--icon-bg);
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.notes-intro {
+  margin: 30px 0;
+}
+
+.notes-intro p {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.notes-intro h3 {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-card {
+  padding: 16px;
+  border-radius: 17px;
+  background: var(--widget);
+  cursor: pointer;
+}
+
+.note-card h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.note-card p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.note-card small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.notes-back {
+  margin: 5px 0 25px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.note-title-input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid #ffffff25;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 21px;
+}
+
+.note-text-input {
+  width: 100%;
+  min-height: 350px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.note-title-input::placeholder,
+.note-text-input::placeholder {
+  color: var(--muted);
+}
+
+.note-editor-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff20;
+}
+
+.note-editor-footer span {
+  flex: 1;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.note-editor-footer button {
+  padding: 8px 11px;
+  border: none;
+  border-radius: 15px;
+  background: var(--icon-bg);
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.note-editor-footer #deleteNote {
+  color: #e99b9b;
+}
