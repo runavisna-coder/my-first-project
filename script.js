@@ -37,43 +37,45 @@ if (themeButton) {
 
 const clock = document.getElementById("clock");
 const date = document.getElementById("date");
+const lockClock = document.getElementById("lockClock");
+const lockDate = document.getElementById("lockDate");
 
 function updateTime() {
   const now = new Date();
 
-  if (clock) {
-    clock.textContent = now.toLocaleTimeString("ru-RU", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    });
-  }
+  const time = now.toLocaleTimeString("ru-RU", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
 
-  if (date) {
-    date.textContent = now.toLocaleDateString("ru-RU", {
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    });
-  }
+  const fullDate = now.toLocaleDateString("ru-RU", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+
+  if (clock) clock.textContent = time;
+  if (lockClock) lockClock.textContent = time;
+  if (date) date.textContent = fullDate;
+  if (lockDate) lockDate.textContent = fullDate;
 }
 
 updateTime();
 setInterval(updateTime, 1000);
 
-// ===== ЭКРАНЫ СООБЩЕНИЙ =====
+// ===== СООБЩЕНИЯ =====
 
 const homeScreen = document.getElementById("homeScreen");
 const messagesApp = document.getElementById("messagesApp");
 const openMessages = document.getElementById("openMessages");
 const messagesBack = document.getElementById("messagesBack");
-
 const chatList = document.getElementById("chatList");
 const taehyungChat = document.getElementById("taehyungChat");
 const openTaehyungChat = document.getElementById("openTaehyungChat");
 const chatBack = document.getElementById("chatBack");
 
-if (openMessages) {
+if (openMessages && homeScreen && messagesApp) {
   openMessages.addEventListener("click", function() {
     homeScreen.classList.add("hidden");
     messagesApp.classList.remove("hidden");
@@ -82,7 +84,7 @@ if (openMessages) {
   });
 }
 
-if (messagesBack) {
+if (messagesBack && homeScreen && messagesApp) {
   messagesBack.addEventListener("click", function() {
     messagesApp.classList.add("hidden");
     homeScreen.classList.remove("hidden");
@@ -115,9 +117,7 @@ if (messageForm && messageInput && messageHistory) {
 
     const text = messageInput.value.trim();
 
-    if (text === "") {
-      return;
-    }
+    if (text === "") return;
 
     const message = document.createElement("div");
     message.classList.add("message", "sent");
@@ -133,10 +133,98 @@ if (messageForm && messageInput && messageHistory) {
 
     message.appendChild(messageText);
     message.appendChild(messageTime);
-
     messageHistory.appendChild(message);
 
     messageInput.value = "";
     messageHistory.scrollTop = messageHistory.scrollHeight;
   });
 }
+
+// ===== БЛОКИРОВКА ТЕЛЕФОНА =====
+
+const lockScreen = document.getElementById("lockScreen");
+const pinScreen = document.getElementById("pinScreen");
+const showPin = document.getElementById("showPin");
+const pinBack = document.getElementById("pinBack");
+const pinDots = document.getElementById("pinDots");
+const pinError = document.getElementById("pinError");
+const pinButtons = document.querySelectorAll("[data-digit]");
+const deleteButton = document.querySelector('[data-action="delete"]');
+
+const correctPin = "3301";
+let enteredPin = "";
+
+function updatePinDots() {
+  let dots = "";
+
+  for (let i = 0; i < 4; i++) {
+    dots += i < enteredPin.length ? "● " : "○ ";
+  }
+
+  pinDots.textContent = dots.trim();
+}
+
+function openPinScreen() {
+  lockScreen.classList.add("hidden");
+  pinScreen.classList.remove("hidden");
+  enteredPin = "";
+  pinError.textContent = "";
+  updatePinDots();
+}
+
+function returnToLockScreen() {
+  pinScreen.classList.add("hidden");
+  lockScreen.classList.remove("hidden");
+  enteredPin = "";
+  pinError.textContent = "";
+  updatePinDots();
+}
+
+function checkPin() {
+  if (enteredPin === correctPin) {
+    pinScreen.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+    enteredPin = "";
+    updatePinDots();
+  } else {
+    pinError.textContent = "Неверный PIN-код";
+    enteredPin = "";
+    updatePinDots();
+  }
+}
+
+if (showPin) {
+  showPin.addEventListener("click", openPinScreen);
+}
+
+if (pinBack) {
+  pinBack.addEventListener("click", returnToLockScreen);
+}
+
+pinButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    if (enteredPin.length >= 4) return;
+
+    enteredPin += button.dataset.digit;
+    updatePinDots();
+
+    if (enteredPin.length === 4) {
+      checkPin();
+    }
+  });
+});
+
+if (deleteButton) {
+  deleteButton.addEventListener("click", function() {
+    enteredPin = enteredPin.slice(0, -1);
+    pinError.textContent = "";
+    updatePinDots();
+  });
+}
+
+// ===== СТАРТОВОЕ СОСТОЯНИЕ =====
+
+homeScreen.classList.add("hidden");
+lockScreen.classList.remove("hidden");
+pinScreen.classList.add("hidden");
+    
