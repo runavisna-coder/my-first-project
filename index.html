@@ -19,9 +19,7 @@
     <section class="screen">
 
       <!-- ЭКРАН БЛОКИРОВКИ -->
-
       <section id="lockScreen" class="lock-screen">
-
         <div class="lock-content">
           <p id="lockDate">воскресенье, 29 ноября</p>
           <h1 id="lockClock">14:30</h1>
@@ -37,23 +35,17 @@
           <button id="showPin" type="button">Разблокировать ↑</button>
           <span>▣</span>
         </div>
-
       </section>
 
       <!-- ВВОД PIN-КОДА -->
-
       <section id="pinScreen" class="pin-screen hidden">
-
         <button id="pinBack" class="pin-back" type="button">‹</button>
 
         <div class="pin-content">
           <h2>Введите PIN-код</h2>
           <p>Для разблокировки телефона</p>
 
-          <div id="pinDots" class="pin-dots">
-            ○ ○ ○ ○
-          </div>
-
+          <div id="pinDots" class="pin-dots">○ ○ ○ ○</div>
           <p id="pinError" class="pin-error"></p>
 
           <div class="pin-keypad">
@@ -71,17 +63,15 @@
             <button type="button" data-action="delete">⌫</button>
           </div>
         </div>
-
       </section>
 
       <!-- ГЛАВНЫЙ ЭКРАН -->
-
       <section id="homeScreen" class="hidden">
 
         <header class="top-widget">
           <p id="date">29 ноября</p>
           <h1>здарова, заебал</h1>
-          <p>погода чтобы повесица ☁️</p>
+          <p>погода чтобы повеситься ☁️</p>
         </header>
 
         <section class="weather">
@@ -146,56 +136,47 @@
         <button id="themeToggle" class="theme-button">
           🌙 Сменить тему
         </button>
-
       </section>
 
       <!-- ЗАМЕТКИ -->
+      <section id="appContent" class="notes-app hidden">
 
-      
-<!-- ЗАМЕТКИ -->
+        <header class="notes-header">
+          <button id="closeApp" class="back-button">‹</button>
+          <div>
+            <h2>Заметки</h2>
+            <p>Личное пространство</p>
+          </div>
+          <button id="addNote" class="add-note-button">＋</button>
+        </header>
 
-<section id="appContent" class="notes-app hidden">
+        <div id="notesListScreen">
+          <div class="notes-intro">
+            <p>МОИ ЗАПИСИ</p>
+            <h3>Мысли, которые<br>лучше сохранить.</h3>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+        </div>
 
-  <header class="notes-header">
-    <button id="closeApp" class="back-button">‹</button>
-    <div>
-      <h2>Заметки</h2>
-      <p>Личное пространство</p>
-    </div>
-    <button id="addNote" class="add-note-button">＋</button>
-  </header>
+        <div id="noteEditor" class="hidden">
+          <button id="notesBack" class="notes-back">← Все заметки</button>
 
-  <div id="notesListScreen">
-    <div class="notes-intro">
-      <p>МОИ ЗАПИСИ</p>
-      <h3>Мысли, которые<br>лучше сохранить.</h3>
-    </div>
+          <input id="noteTitle" class="note-title-input"
+            placeholder="Название заметки">
 
-    <div id="notesList" class="notes-list"></div>
-  </div>
+          <textarea id="noteText" class="note-text-input"
+            placeholder="Начни писать..."></textarea>
 
-  <div id="noteEditor" class="hidden">
-    <button id="notesBack" class="notes-back">← Все заметки</button>
-
-    <input id="noteTitle" class="note-title-input"
-      placeholder="Название заметки">
-
-    <textarea id="noteText" class="note-text-input"
-      placeholder="Начни писать..."></textarea>
-
-    <div class="note-editor-footer">
-      <span id="noteDate">Новая заметка</span>
-      <button id="deleteNote">Удалить</button>
-      <button id="saveNote">Сохранить</button>
-    </div>
-  </div>
-
-</section>
-
+          <div class="note-editor-footer">
+            <span id="noteDate">Новая заметка</span>
+            <button id="deleteNote">Удалить</button>
+            <button id="saveNote">Сохранить</button>
+          </div>
+        </div>
+      </section>
 
       <!-- СООБЩЕНИЯ -->
-
-      <section id="messagesApp" class="hidden">
+      <section id="messagesApp" class="messages-app hidden">
 
         <header class="messages-header">
           <button class="back-button" id="messagesBack">‹</button>
@@ -205,58 +186,57 @@
           </div>
         </header>
 
+        <!-- СПИСОК ЧАТОВ -->
         <div id="chatList">
 
-          <button class="chat-preview" id="openTaehyungChat">
+          <button class="chat-preview" data-chat="taehyung">
             <span class="chat-avatar">🐻</span>
             <span class="chat-info">
-              <strong>Ким Тэхён</strong>
+              <strong>с золотой ложкой в жопе...</strong>
               <small>ты опять не спишь?</small>
             </span>
             <span class="chat-time">23:48</span>
           </button>
 
-          <div class="chat-preview">
-            <span class="chat-avatar">🐰</span>
+          <button class="chat-preview" data-chat="gemchik">
+            <span class="chat-avatar">🧑🏻</span>
             <span class="chat-info">
-              <strong>Избранное</strong>
-              <small>Личные заметки</small>
+              <strong>гемчик</strong>
+              <small>личные сообщения</small>
             </span>
-          </div>
+          </button>
+
+          <button class="chat-preview" data-chat="ykratkaya">
+            <span class="chat-avatar">👩🏻</span>
+            <span class="chat-info">
+              <strong>йкраткая</strong>
+              <small>личные сообщения</small>
+            </span>
+          </button>
+
+          <button class="chat-preview" data-chat="group">
+            <span class="chat-avatar">👥</span>
+            <span class="chat-info">
+              <strong>взлом очка</strong>
+              <small>групповой чат</small>
+            </span>
+          </button>
 
         </div>
 
-        <div id="taehyungChat" class="hidden">
+        <!-- ОТКРЫТАЯ ПЕРЕПИСКА -->
+        <div id="conversation" class="hidden">
 
           <header class="conversation-header">
             <button class="back-button" id="chatBack">‹</button>
-            <span class="chat-avatar">🐻</span>
+            <span class="chat-avatar" id="conversationAvatar">🐻</span>
             <div>
-              <strong>Ким Тэхён</strong>
-              <small>был недавно</small>
+              <strong id="conversationName">с золотой ложкой в жопе...</strong>
+              <small id="conversationStatus">был недавно</small>
             </div>
           </header>
 
-          <div class="message-history" id="messageHistory">
-
-            <p class="chat-date">Сегодня</p>
-
-            <div class="message received">
-              ты опять не спишь?
-              <small>23:48</small>
-            </div>
-
-            <div class="message sent">
-              а ты следишь?
-              <small>23:49</small>
-            </div>
-
-            <div class="message received">
-              случайно заметил.
-              <small>23:49</small>
-            </div>
-
-          </div>
+          <div class="message-history" id="messageHistory"></div>
 
           <form id="messageForm" class="message-form">
             <input
@@ -275,6 +255,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
