@@ -1,4 +1,4 @@
-
+alert("JAVASCRIPT ЗАПУСТИЛСЯ");
 // ===== ЗАМЕТКИ =====
 
 const openButton = document.getElementById("openApp");
