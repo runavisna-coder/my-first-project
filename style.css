@@ -1,7 +1,18 @@
 
-/* Общие настройки страницы */
+/* ===== ОСНОВА ===== */
+
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --wallpaper: #24252b;
+  --screen: #303139;
+  --widget: rgba(255,255,255,0.09);
+  --text: #f5f3f0;
+  --muted: #aaa9b0;
+  --icon-bg: rgba(255,255,255,0.12);
+  --dock: rgba(255,255,255,0.10);
 }
 
 body {
@@ -10,58 +21,221 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #e8e5e1;
+  padding: 25px 10px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #55515b, #17171b 75%);
   font-family: Arial, sans-serif;
+  color: var(--text);
 }
 
-/* Корпус телефона */
+/* ===== КОРПУС ===== */
+
 .phone {
-  width: 340px;
-  min-height: 650px;
-  background: #171717;
-  border: 8px solid #292929;
-  border-radius: 40px;
-  padding: 12px;
-  box-shadow: 0 15px 40px #0003;
+  width: 350px;
+  min-height: 720px;
+  padding: 10px;
+  border-radius: 42px;
+  background: #101013;
+  border: 3px solid #45454b;
+  box-shadow:
+    0 25px 70px #0008,
+    inset 0 0 0 2px #ffffff12;
 }
 
-/* Верхняя панель */
+/* ===== СТРОКА СОСТОЯНИЯ ===== */
+
 .status-bar {
+  height: 35px;
+  padding: 5px 13px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   color: white;
-  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* ===== ЭКРАН ===== */
+
+.screen {
+  min-height: 660px;
+  position: relative;
+  overflow: hidden;
+  padding: 25px 17px 18px;
+  border-radius: 30px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 80% 10%, #55515f 0%, transparent 45%),
+    linear-gradient(160deg, #393943, #25262d 70%, #1c1d23);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== ВИДЖЕТ ПРИВЕТСТВИЯ ===== */
+
+.top-widget {
+  margin-bottom: 24px;
+}
+
+.top-widget p {
+  margin: 5px 0;
+  color: var(--muted);
   font-size: 13px;
 }
 
-/* Экран */
-.screen {
-  background: #f5f2ed;
-  border-radius: 25px;
-  min-height: 570px;
-  padding: 25px 18px;
-  color: #242424;
+.top-widget h1 {
+  margin: 9px 0;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -1px;
 }
 
-h1 {
-  font-size: 28px;
+/* ===== ПОГОДА ===== */
+
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+  margin-bottom: 30px;
+  border-radius: 23px;
+  background: var(--widget);
+  backdrop-filter: blur(15px);
 }
 
-p {
-  line-height: 1.5;
+.weather > span {
+  font-size: 38px;
 }
 
-/* Кнопки */
-button {
-  background: #252525;
-  color: white;
+.weather strong {
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.weather p {
+  margin: 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== ПРИЛОЖЕНИЯ ===== */
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px 8px;
+  margin: 30px 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
   border: none;
-  padding: 12px 18px;
-  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 10px;
   cursor: pointer;
 }
 
-/* Скрытые приложения */
+.app-icon {
+  width: 53px;
+  height: 53px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  background: var(--icon-bg);
+  font-size: 25px;
+  box-shadow: inset 0 1px 1px #ffffff18;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.app:active .app-icon {
+  transform: scale(0.90);
+}
+
+/* ===== НИЖНЯЯ ПАНЕЛЬ ===== */
+
+.dock {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 40px;
+  padding: 15px 8px;
+  border-radius: 23px;
+  background: var(--dock);
+  backdrop-filter: blur(15px);
+}
+
+.dock span {
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* ===== КНОПКА ТЕМЫ ===== */
+
+.theme-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 9px 16px;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  background: var(--widget);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ===== ЗАМЕТКИ ===== */
+
+#appContent {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--widget);
+}
+
+#appContent h2 {
+  margin-top: 0;
+}
+
+#appContent p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .hidden {
   display: none;
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+
+body.light {
+  --wallpaper: #e8e5e1;
+  --screen: #f3f0eb;
+  --widget: rgba(255,255,255,0.65);
+  --text: #29282b;
+  --muted: #77747a;
+  --icon-bg: rgba(255,255,255,0.7);
+  --dock: rgba(255,255,255,0.65);
+}
+
+body.light .screen {
+  background:
+    radial-gradient(ellipse at 80% 10%, #e0d8e9, transparent 50%),
+    linear-gradient(160deg, #f8f5f0, #e8e3df);
+}
+
+/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+
+@media (max-width: 370px) {
+  .phone {
+    width: 100%;
+  }
+
+  .app-icon {
+    width: 47px;
+    height: 47px;
+  }
 }
