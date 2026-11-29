@@ -183,6 +183,8 @@ function formatNoteDate(value) {
 }
 
 function renderNotes() {
+  if (!notesList) return;
+
   notesList.innerHTML = "";
 
   notes.forEach(function(note) {
@@ -195,10 +197,10 @@ function renderNotes() {
     const preview = document.createElement("p");
     preview.textContent = note.text || "Пустая заметка";
 
-    const date = document.createElement("small");
-    date.textContent = formatNoteDate(note.updatedAt);
+    const noteDateElement = document.createElement("small");
+    noteDateElement.textContent = formatNoteDate(note.updatedAt);
 
-    card.append(title, preview, date);
+    card.append(title, preview, noteDateElement);
 
     card.addEventListener("click", function() {
       openNote(note.id);
@@ -344,9 +346,187 @@ const openMessages = document.getElementById("openMessages");
 const messagesBack = document.getElementById("messagesBack");
 
 const chatList = document.getElementById("chatList");
-const taehyungChat = document.getElementById("taehyungChat");
-const openTaehyungChat = document.getElementById("openTaehyungChat");
+const conversation = document.getElementById("conversation");
 const chatBack = document.getElementById("chatBack");
+
+const conversationName = document.getElementById("conversationName");
+const conversationAvatar = document.getElementById("conversationAvatar");
+const conversationStatus = document.getElementById("conversationStatus");
+
+const messageHistory = document.getElementById("messageHistory");
+const messageForm = document.getElementById("messageForm");
+const messageInput = document.getElementById("messageInput");
+
+
+// ===== КОНТАКТЫ =====
+
+const chats = {
+  taehyung: {
+    name: "с золотой ложкой в жопе...",
+    avatar: "🐻",
+    status: "был недавно",
+    messages: [
+      {
+        text: "ты опять не спишь?",
+        from: "received",
+        time: "23:48"
+      },
+      {
+        text: "а ты следишь?",
+        from: "sent",
+        time: "23:49"
+      },
+      {
+        text: "случайно заметил.",
+        from: "received",
+        time: "23:49"
+      }
+    ]
+  },
+
+  gemchik: {
+    name: "гемчик",
+    avatar: "🧑🏻",
+    status: "в сети",
+    messages: []
+  },
+
+  ykratkaya: {
+    name: "йкраткая",
+    avatar: "👩🏻",
+    status: "была недавно",
+    messages: []
+  },
+
+  group: {
+    name: "взлом очка",
+    avatar: "👥",
+    status: "3 участника",
+    messages: []
+  }
+};
+
+let activeChatId = null;
+
+
+// ===== ЗАГРУЗКА СОХРАНЁННЫХ ПЕРЕПИСОК =====
+
+try {
+  const savedChats = JSON.parse(localStorage.getItem("jungkookChats"));
+
+  if (savedChats) {
+    Object.keys(chats).forEach(function(id) {
+      if (Array.isArray(savedChats[id])) {
+        chats[id].messages = savedChats[id];
+      }
+    });
+  }
+} catch (error) {
+  console.log("Не удалось загрузить переписки");
+}
+
+function saveChats() {
+  const data = {};
+
+  Object.keys(chats).forEach(function(id) {
+    data[id] = chats[id].messages;
+  });
+
+  localStorage.setItem("jungkookChats", JSON.stringify(data));
+}
+
+
+// ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+
+function getCurrentTime() {
+  return new Date().toLocaleTimeString("ru-RU", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function getLastMessage(chat) {
+  if (!chat.messages.length) {
+    return chat.name === "взлом очка"
+      ? "групповой чат"
+      : "личные сообщения";
+  }
+
+  const last = chat.messages[chat.messages.length - 1];
+
+  if (last.type === "system") {
+    return last.text;
+  }
+
+  return last.text;
+}
+
+
+// ===== ОБНОВЛЕНИЕ СПИСКА ЧАТОВ =====
+
+function renderChatList() {
+  const previews = chatList.querySelectorAll("[data-chat]");
+
+  previews.forEach(function(preview) {
+    const id = preview.dataset.chat;
+    const chat = chats[id];
+
+    if (!chat) return;
+
+    const small = preview.querySelector("small");
+    const time = preview.querySelector(".chat-time");
+
+    if (small) {
+      small.textContent = getLastMessage(chat);
+    }
+
+    if (time && chat.messages.length) {
+      time.textContent = chat.messages[chat.messages.length - 1].time;
+    }
+  });
+}
+
+
+// ===== ОТКРЫТИЕ ЧАТА =====
+
+function openChat(id) {
+  const chat = chats[id];
+
+  if (!chat) return;
+
+  activeChatId = id;
+
+  conversationName.textContent = chat.name;
+  conversationAvatar.textContent = chat.avatar;
+  conversationStatus.textContent = chat.status;
+
+  chatList.classList.add("hidden");
+  conversation.classList.remove("hidden");
+
+  renderMessages();
+}
+
+document.querySelectorAll("[data-chat]").forEach(function(button) {
+  button.addEventListener("click", function() {
+    openChat(button.dataset.chat);
+  });
+});
+
+
+// ===== ВОЗВРАТ К СПИСКУ ЧАТОВ =====
+
+function closeChat() {
+  activeChatId = null;
+
+  conversation.classList.add("hidden");
+  chatList.classList.remove("hidden");
+
+  renderChatList();
+}
+
+if (chatBack) {
+  chatBack.addEventListener("click", closeChat);
+}
 
 if (openMessages) {
   openMessages.addEventListener("click", function() {
@@ -354,7 +534,9 @@ if (openMessages) {
     messagesApp.classList.remove("hidden");
 
     chatList.classList.remove("hidden");
-    taehyungChat.classList.add("hidden");
+    conversation.classList.add("hidden");
+
+    renderChatList();
   });
 }
 
@@ -365,52 +547,72 @@ if (messagesBack) {
   });
 }
 
-if (openTaehyungChat) {
-  openTaehyungChat.addEventListener("click", function() {
-    chatList.classList.add("hidden");
-    taehyungChat.classList.remove("hidden");
-  });
-}
 
-if (chatBack) {
-  chatBack.addEventListener("click", function() {
-    taehyungChat.classList.add("hidden");
-    chatList.classList.remove("hidden");
+// ===== ОТОБРАЖЕНИЕ СООБЩЕНИЙ =====
+
+function renderMessages() {
+  if (!activeChatId) return;
+
+  const chat = chats[activeChatId];
+
+  messageHistory.innerHTML = "";
+
+  const dateLabel = document.createElement("p");
+  dateLabel.className = "chat-date";
+  dateLabel.textContent = "Сегодня";
+
+  messageHistory.appendChild(dateLabel);
+
+  chat.messages.forEach(function(item) {
+    const message = document.createElement("div");
+
+    if (item.type === "system") {
+      message.className = "message system";
+      message.textContent = item.text;
+    } else {
+      message.className = "message " + item.from;
+
+      const text = document.createElement("span");
+      text.textContent = item.text;
+
+      const time = document.createElement("small");
+      time.textContent = item.time || "";
+
+      message.append(text, time);
+    }
+
+    messageHistory.appendChild(message);
   });
+
+  messageHistory.scrollTop = messageHistory.scrollHeight;
 }
 
 
 // ===== ОТПРАВКА СООБЩЕНИЙ =====
 
-const messageForm = document.getElementById("messageForm");
-const messageInput = document.getElementById("messageInput");
-const messageHistory = document.getElementById("messageHistory");
-
-if (messageForm && messageInput && messageHistory) {
+if (messageForm && messageInput) {
   messageForm.addEventListener("submit", function(event) {
     event.preventDefault();
+
+    if (!activeChatId) return;
 
     const text = messageInput.value.trim();
 
     if (!text) return;
 
-    const message = document.createElement("div");
-    message.className = "message sent";
+    const message = {
+      text: text,
+      from: "sent",
+      time: getCurrentTime()
+    };
 
-    const messageText = document.createElement("span");
-    messageText.textContent = text;
+    chats[activeChatId].messages.push(message);
 
-    const messageTime = document.createElement("small");
-    messageTime.textContent = new Date().toLocaleTimeString("ru-RU", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-
-    message.append(messageText, messageTime);
-    messageHistory.appendChild(message);
+    saveChats();
+    renderMessages();
+    renderChatList();
 
     messageInput.value = "";
-    messageHistory.scrollTop = messageHistory.scrollHeight;
   });
 }
 
@@ -422,4 +624,5 @@ if (lockScreen) lockScreen.classList.remove("hidden");
 if (pinScreen) pinScreen.classList.add("hidden");
 if (notesApp) notesApp.classList.add("hidden");
 if (messagesApp) messagesApp.classList.add("hidden");
-  
+
+renderChatList();
