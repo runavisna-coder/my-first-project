@@ -429,3 +429,173 @@ body.light .screen {
     height: 47px;
   }
                   }
+
+/* ===== ЭКРАН БЛОКИРОВКИ ===== */
+
+.screen {
+  position: relative;
+}
+
+#lockScreen,
+#pinScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  background: #050505;
+  color: #ffffff;
+  border-radius: inherit;
+}
+
+#lockScreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 55px 20px 24px;
+  text-align: center;
+}
+
+.lock-content {
+  margin-top: 45px;
+}
+
+.lock-content p {
+  color: #a7a7a7;
+  font-size: 14px;
+  margin: 8px 0;
+  text-transform: capitalize;
+}
+
+.lock-content h1 {
+  font-size: clamp(64px, 17vw, 88px);
+  font-weight: 300;
+  letter-spacing: -4px;
+  margin: 12px 0;
+  line-height: 1;
+}
+
+.lock-content .lock-subtitle {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+.lock-notifications {
+  width: 100%;
+  max-width: 290px;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 12px;
+}
+
+.lock-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+}
+
+.lock-bottom span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #242424;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-bottom button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  padding: 12px;
+}
+
+/* ===== ЭКРАН PIN-КОДА ===== */
+
+#pinScreen {
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+}
+
+.pin-back {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 32px;
+  padding: 0 8px;
+}
+
+.pin-content {
+  max-width: 290px;
+  margin: 35px auto 0;
+  text-align: center;
+}
+
+.pin-content h2 {
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.pin-content > p {
+  color: #888;
+  font-size: 13px;
+}
+
+.pin-dots {
+  margin: 28px 0 10px;
+  font-size: 23px;
+  letter-spacing: 12px;
+  color: white;
+  min-height: 30px;
+}
+
+.pin-error {
+  color: #ff7777 !important;
+  min-height: 20px;
+  font-size: 12px !important;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px 20px;
+  margin-top: 22px;
+}
+
+.pin-keypad button {
+  width: 62px;
+  height: 62px;
+  justify-self: center;
+  border: none;
+  border-radius: 50%;
+  background: #222222;
+  color: white;
+  font-size: 25px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pin-keypad button:active {
+  background: #555555;
+}
+
+.pin-keypad span {
+  width: 62px;
+  height: 62px;
+}
+
+/* Скрытие экранов */
+
+.hidden {
+  display: none !important;
+}
