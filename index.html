@@ -151,11 +151,47 @@
 
       <!-- ЗАМЕТКИ -->
 
-      <section id="appContent" class="hidden">
-        <h2>Заметки</h2>
-        <p>Здесь скоро появятся секреты Чонгука.</p>
-        <button id="closeApp">Закрыть</button>
-      </section>
+      
+<!-- ЗАМЕТКИ -->
+
+<section id="appContent" class="notes-app hidden">
+
+  <header class="notes-header">
+    <button id="closeApp" class="back-button">‹</button>
+    <div>
+      <h2>Заметки</h2>
+      <p>Личное пространство</p>
+    </div>
+    <button id="addNote" class="add-note-button">＋</button>
+  </header>
+
+  <div id="notesListScreen">
+    <div class="notes-intro">
+      <p>МОИ ЗАПИСИ</p>
+      <h3>Мысли, которые<br>лучше сохранить.</h3>
+    </div>
+
+    <div id="notesList" class="notes-list"></div>
+  </div>
+
+  <div id="noteEditor" class="hidden">
+    <button id="notesBack" class="notes-back">← Все заметки</button>
+
+    <input id="noteTitle" class="note-title-input"
+      placeholder="Название заметки">
+
+    <textarea id="noteText" class="note-text-input"
+      placeholder="Начни писать..."></textarea>
+
+    <div class="note-editor-footer">
+      <span id="noteDate">Новая заметка</span>
+      <button id="deleteNote">Удалить</button>
+      <button id="saveNote">Сохранить</button>
+    </div>
+  </div>
+
+</section>
+
 
       <!-- СООБЩЕНИЯ -->
 
