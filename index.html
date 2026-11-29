@@ -9,7 +9,6 @@
 </head>
 
 <body>
-
   <main class="phone">
 
     <div class="status-bar">
@@ -19,63 +18,82 @@
 
     <section class="screen">
 
-      <header class="top-widget">
-        <p id="date">29 ноября</p>
-        <h1>Привет, Чонгук</h1>
-        <p>Хорошего дня ☁️</p>
-      </header>
+      <!-- ГЛАВНЫЙ ЭКРАН -->
 
-      <section class="weather">
-        <span>☁️</span>
-        <div>
-          <strong>18°</strong>
-          <p>Облачно</p>
-        </div>
+      <section id="homeScreen">
+
+        <header class="top-widget">
+          <p id="date">29 ноября</p>
+          <h1>Привет, Чонгук</h1>
+          <p>Хорошего дня ☁️</p>
+        </header>
+
+        <section class="weather">
+          <span>☁️</span>
+          <div>
+            <strong>18°</strong>
+            <p>Облачно</p>
+          </div>
+        </section>
+
+        <section class="app-grid">
+
+          <button class="app" id="openApp">
+            <span class="app-icon">📝</span>
+            <span>Заметки</span>
+          </button>
+
+          <button class="app" id="openMessages">
+            <span class="app-icon">💬</span>
+            <span>Сообщения</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">📁</span>
+            <span>Мои файлы</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">🖼️</span>
+            <span>Галерея</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">🌐</span>
+            <span>Интернет</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">📞</span>
+            <span>Телефон</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">📷</span>
+            <span>Камера</span>
+          </button>
+
+          <button class="app">
+            <span class="app-icon">⚙️</span>
+            <span>Настройки</span>
+          </button>
+
+        </section>
+
+        <footer class="dock">
+          <span>📞</span>
+          <span>💬</span>
+          <span>🌐</span>
+          <span>📷</span>
+        </footer>
+
+        <button id="themeToggle" class="theme-button">
+          🌙 Сменить тему
+        </button>
+
       </section>
 
-      <section class="app-grid">
-
-        <button class="app" id="openApp">
-          <span class="app-icon">📝</span>
-          <span>Заметки</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">💬</span>
-          <span>Сообщения</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">📁</span>
-          <span>Мои файлы</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">🖼️</span>
-          <span>Галерея</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">🌐</span>
-          <span>Интернет</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">📞</span>
-          <span>Телефон</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">📷</span>
-          <span>Камера</span>
-        </button>
-
-        <button class="app">
-          <span class="app-icon">⚙️</span>
-          <span>Настройки</span>
-        </button>
-
-      </section>
+      <!-- ЗАМЕТКИ -->
 
       <section id="appContent" class="hidden">
         <h2>Заметки</h2>
@@ -83,21 +101,92 @@
         <button id="closeApp">Закрыть</button>
       </section>
 
-      <footer class="dock">
-        <span>📞</span>
-        <span>💬</span>
-        <span>🌐</span>
-        <span>📷</span>
-      </footer>
+      <!-- СООБЩЕНИЯ -->
 
-      <button id="themeToggle" class="theme-button">
-        🌙 Сменить тему
-      </button>
+      <section id="messagesApp" class="hidden">
+
+        <header class="messages-header">
+          <button class="back-button" id="messagesBack">‹</button>
+          <div>
+            <h2>Сообщения</h2>
+            <p>Ваши переписки</p>
+          </div>
+        </header>
+
+        <!-- СПИСОК ДИАЛОГОВ -->
+
+        <div id="chatList">
+
+          <button class="chat-preview" id="openTaehyungChat">
+            <span class="chat-avatar">🐻</span>
+            <span class="chat-info">
+              <strong>Ким Тэхён</strong>
+              <small>ты опять не спишь?</small>
+            </span>
+            <span class="chat-time">23:48</span>
+          </button>
+
+          <div class="chat-preview">
+            <span class="chat-avatar">🐰</span>
+            <span class="chat-info">
+              <strong>Избранное</strong>
+              <small>Личные заметки</small>
+            </span>
+          </div>
+
+        </div>
+
+        <!-- ОТКРЫТЫЙ ЧАТ -->
+
+        <div id="taehyungChat" class="hidden">
+
+          <header class="conversation-header">
+            <button class="back-button" id="chatBack">‹</button>
+            <span class="chat-avatar">🐻</span>
+            <div>
+              <strong>Ким Тэхён</strong>
+              <small>был недавно</small>
+            </div>
+          </header>
+
+          <div class="message-history" id="messageHistory">
+
+            <p class="chat-date">Сегодня</p>
+
+            <div class="message received">
+              ты опять не спишь?
+              <small>23:48</small>
+            </div>
+
+            <div class="message sent">
+              а ты следишь?
+              <small>23:49</small>
+            </div>
+
+            <div class="message received">
+              случайно заметил.
+              <small>23:49</small>
+            </div>
+
+          </div>
+
+          <form id="messageForm" class="message-form">
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Сообщение..."
+              autocomplete="off"
+            >
+            <button type="submit">➤</button>
+          </form>
+
+        </div>
+
+      </section>
 
     </section>
   </main>
 
-  <script src="script.js?v=3"></script>
-
+  <script src="script.js?v=4"></script>
 </body>
 </html>
