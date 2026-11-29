@@ -4,28 +4,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Character Phone</title>
+  <title>Jungkook's Phone</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <main class="phone">
+
     <div class="status-bar">
-      <span>14:30</span>
-      <span>● ● ●</span>
+      <span id="clock">14:30</span>
+      <span>● ● ●  ▰</span>
     </div>
 
     <section class="screen">
-      <h1>Привет!</h1>
-      <p>Это мой первый цифровой телефон.</p>
 
-      <button id="openApp">Открыть заметки</button>
+      <header class="top-widget">
+        <p id="date">29 ноября</p>
+        <h1>Привет, Чонгук</h1>
+        <p>Хорошего дня ☁️</p>
+      </header>
 
-      <div id="appContent" class="hidden">
+      <section class="weather">
+        <span>☁️</span>
+        <div>
+          <strong>18°</strong>
+          <p>Облачно</p>
+        </div>
+      </section>
+
+      <section class="app-grid">
+
+        <button class="app" id="openApp">
+          <span class="app-icon">📝</span>
+          <span>Заметки</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">💬</span>
+          <span>Сообщения</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">📁</span>
+          <span>Мои файлы</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">🖼️</span>
+          <span>Галерея</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">🌐</span>
+          <span>Интернет</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">📞</span>
+          <span>Телефон</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">📷</span>
+          <span>Камера</span>
+        </button>
+
+        <button class="app">
+          <span class="app-icon">⚙️</span>
+          <span>Настройки</span>
+        </button>
+
+      </section>
+
+      <section id="appContent" class="hidden">
         <h2>Заметки</h2>
-        <p>Здесь скоро появятся секреты персонажа.</p>
+        <p>Здесь скоро появятся секреты Чонгука.</p>
         <button id="closeApp">Закрыть</button>
-      </div>
+      </section>
+
+      <footer class="dock">
+        <span>📞</span>
+        <span>💬</span>
+        <span>🌐</span>
+        <span>📷</span>
+      </footer>
+
+      <button id="themeToggle" class="theme-button">
+        🌙 Сменить тему
+      </button>
+
     </section>
   </main>
 
